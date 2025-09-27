@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureDoc - Steganography Document Management</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Authentication Overlay -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-container">
+            <div class="auth-header">
+                <h2>🔐 SecureDoc Access</h2>
+                <p>Secure Document Management System</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div class="auth-form" id="loginForm">
+                <h3>Welcome Back</h3>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" required placeholder="Enter your password">
+                    </div>
+                    <button type="submit" class="btn primary full-width">Sign In</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Don't have an account? <span class="auth-link" id="showSignup">Create Account</span></p>
+                </div>
+            </div>
+            
+            <!-- Signup Form -->
+            <div class="auth-form hidden" id="signupForm">
+                <h3>Create Account</h3>
+                <form id="signupFormElement">
+                    <div class="form-group">
+                        <label for="signupName">Full Name</label>
+                        <input type="text" id="signupName" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupEmail">Email Address</label>
+                        <input type="email" id="signupEmail" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupInstitution">Institution</label>
+                        <select id="signupInstitution" required>
+                            <option value="">Select your institution type</option>
+                            <option value="school">School</option>
+                            <option value="college">College/University</option>
+                            <option value="bank">Bank</option>
+                            <option value="hospital">Hospital</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="signupPassword">Password</label>
+                        <input type="password" id="signupPassword" required placeholder="Create a strong password">
+                    </div>
+                    <div class="form-group">
+                        <label for="signupConfirmPassword">Confirm Password</label>
+                        <input type="password" id="signupConfirmPassword" required placeholder="Confirm your password">
+                    </div>
+                    <button type="submit" class="btn primary full-width">Create Account</button>
+                </form>
+                <div class="auth-switch">
+                    <p>Already have an account? <span class="auth-link" id="showLogin">Sign In</span></p>
+                </div>
+            </div>
+            
+            <div class="auth-result" id="authResult"></div>
+        </div>
+    </div>
+
+    <!-- Main Application (hidden until authenticated) -->
+    <div class="main-app hidden" id="mainApp">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-logo">
+                    <h2>🔐 SecureDoc</h2>
+                    <span>Steganography Document System</span>
+                </div>
+                <div class="nav-menu">
+                    <div class="nav-link active" id="homeBtn">Home</div>
+                    <div class="nav-link" id="aboutBtn">About</div>
+                    <div class="nav-link" id="benefitsBtn">Benefits</div>
+                    <div class="user-menu">
+                        <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                            <span class="theme-icon">🌙</span>
+                        </button>
+                        <span class="user-name" id="userName">User</span>
+                        <button class="btn outline small" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <div class="hero-section">
+            <div class="hero-content">
+                <h1>Revolutionary Document Storage Using Steganography</h1>
+                <p>Embed complete document data invisibly into images. Perfect for schools, colleges, banks, and hospitals to eliminate physical paperwork while maintaining absolute security.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3>95%</h3>
+                        <p>Storage Reduction</p>
+                    </div>
+                    <div class="stat">
+                        <h3>80%</h3>
+                        <p>Time Saved</p>
+                    </div>
+                    <div class="stat">
+                        <h3>Zero</h3>
+                        <p>Physical Storage</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Institution Type Selection -->
+            <div class="section active" id="homeSection">
+                <div class="container">
+                    <div class="institution-selector">
+                        <h2>Select Your Institution Type</h2>
+                        <div class="institution-cards">
+                            <div class="institution-card" data-type="school">
+                                <div class="card-icon">🏫</div>
+                                <h3>School</h3>
+                                <p>Student records, certificates, attendance, report cards</p>
+                            </div>
+                            <div class="institution-card" data-type="college">
+                                <div class="card-icon">🎓</div>
+                                <h3>College/University</h3>
+                                <p>Transcripts, degrees, research papers, enrollment data</p>
+                            </div>
+                            <div class="institution-card" data-type="bank">
+                                <div class="card-icon">🏦</div>
+                                <h3>Bank</h3>
+                                <p>Account statements, loan documents, KYC records</p>
+                            </div>
+                            <div class="institution-card" data-type="hospital">
+                                <div class="card-icon">🏥</div>
+                                <h3>Hospital</h3>
+                                <p>Patient records, prescriptions, test reports, insurance</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Document Processing Section -->
+                    <div class="document-section hidden" id="documentSection">
+                        <div class="section-header">
+                            <h2 id="institutionTitle">Document Management</h2>
+                            <p id="institutionDescription">Process your documents using advanced steganography</p>
+                        </div>
+
+                        <div class="tabs">
+                            <button id="embedTab" class="tab active">Embed Documents</button>
+                            <button id="extractTab" class="tab">Extract Documents</button>
+                        </div>
+
+                        <!-- Embed Documents Tab -->
+                        <div id="embedSection" class="tab-section active">
+                            <div class="form-group">
+                                <label for="documentType">Document Type:</label>
+                                <select id="documentType" class="form-select">
+                                    <option value="">Select document type...</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="coverImageInput">Select Cover Image:</label>
+                                <label for="coverImageInput" class="file-upload" id="coverImageUpload">
+                                    <input type="file" id="coverImageInput" accept="image/*">
+                                    <div class="file-upload-content">
+                                        <div class="file-upload-icon">🖼️</div>
+                                        <div class="file-upload-text">Choose a cover image</div>
+                                        <div class="file-upload-subtext">This will hide your document data</div>
+                                    </div>
+                                </label>
+                                <div id="coverImageSelected" class="file-selected">
+                                    <div class="file-selected-icon">✓</div>
+                                    <div class="file-selected-info">
+                                        <div class="file-selected-name"></div>
+                                        <div class="file-selected-size"></div>
+                                    </div>
+                                    <button type="button" class="file-remove">×</button>
+                                </div>
+                                <img id="coverImagePreview" class="preview" alt="Preview" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="documentData">Document Data:</label>
+                                <textarea id="documentData" placeholder="Enter document content (JSON, XML, or plain text)..."></textarea>
+                                <div id="documentCounter" class="document-counter">
+                                    <div>Characters: <span id="docCharCount">0</span> / <span id="docMaxChars">0</span></div>
+                                    <div>Estimated Size: <span id="docSize">0 KB</span></div>
+                                    <div class="capacity-info">Select an image to see capacity limits</div>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="accessPassword">Access Password:</label>
+                                <input type="password" id="accessPassword" placeholder="Create a secure access password" class="form-input">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirmPassword">Confirm Password:</label>
+                                <input type="password" id="confirmPassword" placeholder="Confirm your password" class="form-input">
+                                <div id="passwordMatch" class="password-match"></div>
+                            </div>
+
+                            <div class="progress-bar hidden" id="embedProgress">
+                                <div class="progress-fill"></div>
+                            </div>
+
+                            <button id="embedBtn" class="btn primary">🔒 Embed Document in Image</button>
+                            <div id="embedResult" class="result"></div>
+                        </div>
+
+                        <!-- Extract Documents Tab -->
+                        <div id="extractSection" class="tab-section">
+                            <div class="form-group">
+                                <label for="encodedImageInput">Select Encoded Image:</label>
+                                <label for="encodedImageInput" class="file-upload" id="encodedImageUpload">
+                                    <input type="file" id="encodedImageInput" accept="image/*">
+                                    <div class="file-upload-content">
+                                        <div class="file-upload-icon">🔍</div>
+                                        <div class="file-upload-text">Choose an encoded image</div>
+                                        <div class="file-upload-subtext">Extract hidden document data</div>
+                                    </div>
+                                </label>
+                                <div id="encodedImageSelected" class="file-selected">
+                                    <div class="file-selected-icon">✓</div>
+                                    <div class="file-selected-info">
+                                        <div class="file-selected-name"></div>
+                                        <div class="file-selected-size"></div>
+                                    </div>
+                                    <button type="button" class="file-remove">×</button>
+                                </div>
+                                <img id="encodedImagePreview" class="preview" alt="Preview" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="extractPassword">Access Password:</label>
+                                <input type="password" id="extractPassword" placeholder="Enter the password used for embedding" class="form-input">
+                            </div>
+
+                            <div class="progress-bar hidden" id="extractProgress">
+                                <div class="progress-fill"></div>
+                            </div>
+
+                            <button id="extractBtn" class="btn secondary">🔓 Extract Document Data</button>
+                            <div id="extractResult" class="result"></div>
+
+                            <div id="documentOutput" class="document-output hidden">
+                                <h3>Extracted Document:</h3>
+                                <div class="document-metadata">
+                                    <span id="docType"></span>
+                                    <span id="docInstitution"></span>
+                                    <span id="docTimestamp"></span>
+                                </div>
+                                <textarea id="extractedData" readonly></textarea>
+                                <div class="document-actions">
+                                    <button id="downloadBtn" class="btn outline">📥 Download</button>
+                                    <button id="copyBtn" class="btn outline">📋 Copy</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Section -->
+            <div class="section" id="aboutSection">
+                <div class="container">
+                    <div class="about-content">
+                        <h2>About SecureDoc Steganography</h2>
+                        <div class="about-grid">
+                            <div class="about-card">
+                                <h3>🔬 Advanced Technology</h3>
+                                <p>Uses Least Significant Bit (LSB) steganography to embed complete document data invisibly within image pixels.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3>🛡️ Military-Grade Security</h3>
+                                <p>XOR encryption with password hashing ensures your documents are completely secure.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3>📊 Massive Space Savings</h3>
+                                <p>Replace entire filing cabinets with simple image files. Store thousands of documents in regular photos.</p>
+                            </div>
+                            <div class="about-card">
+                                <h3>⚡ Lightning Fast</h3>
+                                <p>Instant document retrieval and processing. Find any document in seconds.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Benefits Section -->
+            <div class="section" id="benefitsSection">
+                <div class="container">
+                    <div class="benefits-content">
+                        <h2>Why Choose Steganography for Document Management?</h2>
+                        <div class="benefits-comparison">
+                            <div class="comparison-card traditional">
+                                <h3>❌ Traditional Paper System</h3>
+                                <ul>
+                                    <li>Massive physical storage requirements</li>
+                                    <li>Risk of damage, loss, or theft</li>
+                                    <li>Time-consuming manual searches</li>
+                                    <li>High maintenance costs</li>
+                                </ul>
+                            </div>
+                            <div class="comparison-card modern">
+                                <h3>✅ SecureDoc Steganography</h3>
+                                <ul>
+                                    <li>Zero physical storage needed</li>
+                                    <li>Invisible protection in regular images</li>
+                                    <li>Instant search and retrieval</li>
+                                    <li>No ongoing storage costs</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>SecureDoc</h3>
+                        <p>Revolutionary document management through advanced steganography technology.</p>
+                    </div>
+                    <div class="footer-section">
+                        <h4>Technology</h4>
+                        <ul>
+                            <li>LSB Steganography</li>
+                            <li>XOR Encryption</li>
+                            <li>Password Protection</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 SecureDoc. Advanced Steganography Document Management System.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
